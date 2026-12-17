@@ -1,0 +1,9 @@
+[
+  {"id": "PUMP-101", "name": "Cooling Water Pump 1", "asset_type": "centrifugal_pump", "manufacturer": "Aquaflo", "model": "AF-150/315", "location": "Utility Block - Cooling Tower", "criticality": "high", "install_date": "2019-04-12", "rated_power_kw": 55},
+  {"id": "PUMP-102", "name": "Process Water Pump 2", "asset_type": "centrifugal_pump", "manufacturer": "Aquaflo", "model": "AF-100/250", "location": "Process Hall B", "criticality": "medium", "install_date": "2021-08-03", "rated_power_kw": 30},
+  {"id": "MOTOR-201", "name": "Rolling Mill Main Drive Motor", "asset_type": "induction_motor", "manufacturer": "Bharat Drives", "model": "BD-315L-4", "location": "Mill Bay 1", "criticality": "high", "install_date": "2018-01-20", "rated_power_kw": 200},
+  {"id": "MOTOR-202", "name": "ID Fan Motor 2", "asset_type": "induction_motor", "manufacturer": "Bharat Drives", "model": "BD-280M-4", "location": "Boiler House", "criticality": "medium", "install_date": "2020-11-15", "rated_power_kw": 90},
+  {"id": "COMP-301", "name": "Plant Air Compressor 1", "asset_type": "air_compressor", "manufacturer": "Pneumaxx", "model": "PX-75 Rotary Screw", "location": "Compressor House", "criticality": "high", "install_date": "2020-02-28", "rated_power_kw": 75},
+  {"id": "CNC-401", "name": "VMC-4 Spindle", "asset_type": "cnc_spindle", "manufacturer": "Precitech", "model": "PT-VMC 850 / 12k spindle", "location": "Machine Shop Line 4", "criticality": "high", "install_date": "2022-06-10", "rated_power_kw": 11},
+  {"id": "CONV-501", "name": "Packing Line Belt Conveyor", "asset_type": "conveyor", "manufacturer": "Movex", "model": "MBC-1200", "location": "Dispatch - Packing", "criticality": "low", "install_date": "2017-09-01", "rated_power_kw": 7.5}
+]

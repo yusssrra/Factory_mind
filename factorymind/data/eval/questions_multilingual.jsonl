@@ -1,0 +1,15 @@
+{"lang": "hi", "question": "पंप में बहुत कंपन है और बेयरिंग गरम है, क्या करें?", "expect_source": "centrifugal_pump_manual.md", "expect_section": "troubleshooting"}
+{"lang": "hi", "question": "6309 बेयरिंग में कितना ग्रीस डालना है?", "expect_source": "centrifugal_pump_manual.md", "expect_section": "preventive maintenance"}
+{"lang": "hi", "question": "मोटर बार बार ट्रिप हो रही है", "expect_source": "induction_motor_manual.md", "expect_section": "trips"}
+{"lang": "mr", "question": "पंपचे बेअरिंग गरम झाले आहे", "expect_source": "centrifugal_pump_manual.md", "expect_section": "bearing overheating"}
+{"lang": "ml", "question": "പമ്പിന് കുലുക്കം കൂടുതലാണ്, ബെയറിംഗ് ചൂടാകുന്നു", "expect_source": "centrifugal_pump_manual.md", "expect_section": "troubleshooting"}
+{"lang": "ml", "question": "കംപ്രസ്സർ ചൂടാകുന്നു, ഓയിൽ ഫിൽട്ടർ മാറ്റണോ?", "expect_source": "air_compressor_manual.md", "expect_section": ""}
+{"lang": "ta", "question": "கம்ப்ரஸர் சூடாக இருக்கிறது, A-102 அலாரம்", "expect_source": "air_compressor_manual.md", "expect_section": ""}
+{"lang": "ta", "question": "பம்ப் சீல் கசிவு", "expect_source": "centrifugal_pump_manual.md", "expect_section": "seal"}
+{"lang": "te", "question": "మోటార్ ట్రిప్ అవుతోంది", "expect_source": "induction_motor_manual.md", "expect_section": "trips"}
+{"lang": "te", "question": "కన్వేయర్ బెల్ట్ ఒక వైపుకు వెళ్తోంది", "expect_source": "conveyor_manual.md", "expect_section": "mistracking"}
+{"lang": "kn", "question": "ಮೋಟಾರ್ ಬಿಸಿ ಆಗುತ್ತಿದೆ", "expect_source": "induction_motor_manual.md", "expect_section": "overheating"}
+{"lang": "bn", "question": "কনভেয়ার বেল্ট এক দিকে যাচ্ছে", "expect_source": "conveyor_manual.md", "expect_section": "mistracking"}
+{"lang": "gu", "question": "પંપમાંથી લીક થાય છે, સીલ બદલવું?", "expect_source": "centrifugal_pump_manual.md", "expect_section": "seal"}
+{"lang": "hi-Latn", "question": "pump bahut hil raha hai aur bearing garam hai", "expect_source": "centrifugal_pump_manual.md", "expect_section": "troubleshooting"}
+{"lang": "hi-Latn", "question": "compressor ka pressure kam hai kya karna hai", "expect_source": "air_compressor_manual.md", "expect_section": "low delivery"}

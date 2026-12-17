@@ -1,0 +1,50 @@
+{
+  "_comment": "Time-based preventive maintenance plans derived from the OEM manuals (24x7 operation: 2000 h ~ 83 days). Applied to every asset of the type.",
+  "plans": {
+    "centrifugal_pump": [
+      {"title": "Monthly vibration route (DE/NDE, H/V/A) and coupling check", "interval_days": 30, "estimated_hours": 1, "skill": "mechanical",
+       "checklist": ["Measure DE and NDE vibration in H, V and A directions (SOP-CM-003)", "Inspect coupling guard and spider insert", "Check seal for leakage", "Record readings in work order"],
+       "source": "centrifugal_pump_manual.md > Preventive Maintenance Schedule > Monthly"},
+      {"title": "Re-grease pump bearings (15 g DE / 20 g NDE)", "interval_days": 83, "estimated_hours": 0.5, "skill": "mechanical",
+       "checklist": ["Clean grease nipples", "Apply 15 g to DE (6309) and 20 g to NDE (6311) - do NOT over-grease", "Run 2 h and confirm bearing temperature settles"],
+       "source": "centrifugal_pump_manual.md > Every 2000 operating hours"}
+    ],
+    "induction_motor": [
+      {"title": "Clean cooling fins and fan cowl", "interval_days": 30, "estimated_hours": 1, "skill": "electrical",
+       "checklist": ["Isolate per SOP-SAF-001", "Blow out fins and cowl", "Check fan blades intact", "Record body temperature after restart"],
+       "source": "induction_motor_manual.md > Cooling"},
+      {"title": "Re-grease motor bearings", "interval_days": 125, "estimated_hours": 1, "skill": "mechanical",
+       "checklist": ["Open grease drain plug", "Apply specified quantity (6319: 45 g, 6316: 33 g)", "Run 30 min then close drain"],
+       "source": "induction_motor_manual.md > Lubrication"},
+      {"title": "Insulation resistance and polarisation index test", "interval_days": 182, "estimated_hours": 2, "skill": "electrical",
+       "checklist": ["Isolate and discharge", "Megger 1000 V: IR >= 100 MOhm at 40 C", "PI >= 2.0", "Record values"],
+       "source": "induction_motor_manual.md > Insulation resistance"}
+    ],
+    "air_compressor": [
+      {"title": "2000 h service: air filter, oil filter, clean coolers", "interval_days": 83, "estimated_hours": 3, "skill": "mechanical",
+       "parts": [{"part_no": "PX-AF-75", "qty": 1}, {"part_no": "PX-OF-75", "qty": 1}],
+       "checklist": ["Depressurise and isolate", "Replace air filter PX-AF-75", "Replace oil filter PX-OF-75", "Clean oil cooler and aftercooler fins", "Check for leaks on restart"],
+       "source": "air_compressor_manual.md > Every 2000 hours"},
+      {"title": "4000 h service: separator element and oil change", "interval_days": 167, "estimated_hours": 4, "skill": "mechanical",
+       "parts": [{"part_no": "PX-OS-75", "qty": 1}, {"part_no": "PX-SYNTH-46", "qty": 2}],
+       "checklist": ["Replace separator PX-OS-75", "Drain and refill 34 L PX-Synth 46", "Test thermostatic valve opens at 71 C"],
+       "source": "air_compressor_manual.md > Every 4000 hours"}
+    ],
+    "cnc_spindle": [
+      {"title": "Daily spindle checks", "interval_days": 1, "estimated_hours": 0.25, "skill": "mechanical",
+       "checklist": ["Chiller coolant level and chiller running", "Clean spindle taper and tool holders", "Purge air >= 5.5 bar"],
+       "source": "cnc_spindle_manual.md > Daily"},
+      {"title": "Monthly run-out, drawbar force and belt tension", "interval_days": 30, "estimated_hours": 1.5, "skill": "mechanical",
+       "checklist": ["Run-out <= 3 um at nose, <= 8 um at 300 mm", "Drawbar force 12 +/- 1 kN", "Belt tension per spec"],
+       "source": "cnc_spindle_manual.md > Monthly"}
+    ],
+    "conveyor": [
+      {"title": "Weekly belt tracking, scrapers and idlers", "interval_days": 7, "estimated_hours": 0.5, "skill": "mechanical",
+       "checklist": ["Belt edge clear of structure", "Scrapers not worn", "No seized idlers"],
+       "source": "conveyor_manual.md > Weekly"},
+      {"title": "Quarterly gearbox oil level and pulley bearing grease", "interval_days": 90, "estimated_hours": 1, "skill": "mechanical",
+       "checklist": ["Gearbox oil level - top up ISO VG 220", "Grease UCP 215 bearings 10 g each"],
+       "source": "conveyor_manual.md > Every 3 months"}
+    ]
+  }
+}

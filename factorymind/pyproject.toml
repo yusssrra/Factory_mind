@@ -1,0 +1,31 @@
+# Tool configuration for the Python parts (backend/ and gateway/). Dependencies live in their requirements files.
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+extend-exclude = ["backend/migrations/versions", "frontend", "data", "**/storage"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "PLE"]
+ignore = [
+  "S101",   # assert is fine in tests and invariants
+  "S311",   # random is for simulation, not crypto
+  "S608",   # SQL strings are parameterised or built from constants (checked by review)
+  "B008",   # FastAPI Depends()/File() in defaults is the framework's idiom
+  "SIM105", "SIM108", "UP007", "E731",
+  "S603", "S607",  # subprocess with fixed args (tesseract/ffmpeg)
+  "S110", "S112",  # deliberate best-effort fallbacks are logged where it matters
+  "E501",          # long lines are wrapped where it helps reading; not enforced
+  "E741",          # l/I names in numeric code
+  "B905",          # zip() over equal-length arrays by construction
+]
+
+[tool.ruff.lint.per-file-ignores]
+"backend/tests/*" = ["S105", "S106", "S108", "E501"]
+"backend/scripts/*" = ["S"]
+"gateway/simulators/*" = ["S"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "factorymind_gateway", "simulators"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]

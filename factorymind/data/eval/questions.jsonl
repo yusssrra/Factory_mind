@@ -1,0 +1,18 @@
+{"question": "pump vibration is very high and bearing feels hot", "asset_type": "centrifugal_pump", "expect_source": "centrifugal_pump_manual.md", "expect_section": "troubleshooting"}
+{"question": "how many grams of grease for the 6309 DE bearing", "asset_type": "centrifugal_pump", "expect_source": "centrifugal_pump_manual.md", "expect_section": "preventive maintenance"}
+{"question": "mechanical seal is leaking", "asset_type": "centrifugal_pump", "expect_source": "centrifugal_pump_manual.md", "expect_section": "seal leakage"}
+{"question": "pump giving low pressure and less flow", "asset_type": "centrifugal_pump", "expect_source": "centrifugal_pump_manual.md", "expect_section": "low discharge"}
+{"question": "motor keeps tripping on overload", "asset_type": "induction_motor", "expect_source": "induction_motor_manual.md", "expect_section": "trips"}
+{"question": "minimum insulation resistance megger value", "asset_type": "induction_motor", "expect_source": "induction_motor_manual.md", "expect_section": "insulation"}
+{"question": "motor body very hot", "asset_type": "induction_motor", "expect_source": "induction_motor_manual.md", "expect_section": "overheating"}
+{"question": "compressor discharge temperature alarm 97 C", "asset_type": "air_compressor", "expect_source": "air_compressor_manual.md", "expect_section": "high discharge"}
+{"question": "when to change separator element and oil", "asset_type": "air_compressor", "expect_source": "air_compressor_manual.md", "expect_section": "4000"}
+{"question": "air pressure in the plant is low", "asset_type": "air_compressor", "expect_source": "air_compressor_manual.md", "expect_section": "low delivery"}
+{"question": "chatter marks on machined parts", "asset_type": "cnc_spindle", "expect_source": "cnc_spindle_manual.md", "expect_section": "chatter"}
+{"question": "spindle warm-up program", "asset_type": "cnc_spindle", "expect_source": "cnc_spindle_manual.md", "expect_section": "hot"}
+{"question": "belt running to one side", "asset_type": "conveyor", "expect_source": "conveyor_manual.md", "expect_section": "mistracking"}
+{"question": "gearbox oil grade and quantity", "asset_type": "conveyor", "expect_source": "conveyor_manual.md", "expect_section": "maintenance"}
+{"question": "steps to isolate a machine before maintenance", "expect_source": "SOP-SAF-001_lockout_tagout.md", "expect_section": "procedure"}
+{"question": "what temperature to heat a bearing before fitting", "expect_source": "SOP-MECH-002_bearing_replacement.md", "expect_section": "procedure"}
+{"question": "alignment tolerance at 1500 rpm", "expect_source": "SOP-MECH-004_shaft_alignment.md", "expect_section": "tolerances"}
+{"question": "ISO 10816 zone C vibration limits", "expect_source": "SOP-CM-003_vibration_measurement.md", "expect_section": "severity"}

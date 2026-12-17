@@ -1,0 +1,178 @@
+{
+  "generated_at": "2026-12-17 19:35",
+  "cwru": {
+    "dataset": "CWRU 12k drive-end, SKF 6205, loads 0-3 hp",
+    "segments": 395,
+    "files": 40,
+    "segment_seconds": 1.0,
+    "rule_based_envelope": {
+      "accuracy": 0.577,
+      "macro_f1": 0.51,
+      "fault_detection_recall": 0.633,
+      "false_alarm_rate": 0.0,
+      "confusion": {
+        "labels": [
+          "normal",
+          "inner_race",
+          "outer_race",
+          "ball"
+        ],
+        "matrix": [
+          [
+            35,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            119,
+            0,
+            0
+          ],
+          [
+            46,
+            3,
+            68,
+            3
+          ],
+          [
+            85,
+            10,
+            19,
+            6
+          ]
+        ]
+      },
+      "n": 395
+    },
+    "rf_cross_load_train012_test3": {
+      "accuracy": 0.9,
+      "macro_f1": 0.899,
+      "fault_detection_recall": 1.0,
+      "false_alarm_rate": 0.2,
+      "confusion": {
+        "labels": [
+          "normal",
+          "inner_race",
+          "outer_race",
+          "ball"
+        ],
+        "matrix": [
+          [
+            8,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            30,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            24,
+            6
+          ],
+          [
+            0,
+            0,
+            2,
+            28
+          ]
+        ]
+      },
+      "n": 100,
+      "alarm_threshold": 0.7,
+      "alarm_detection_recall": 0.989,
+      "alarm_false_alarm_rate": 0.0
+    },
+    "rf_cross_severity_train007_014_test021": {
+      "accuracy": 0.654,
+      "macro_f1": 0.597,
+      "fault_detection_recall": 1.0,
+      "false_alarm_rate": 0.5,
+      "confusion": {
+        "labels": [
+          "normal",
+          "inner_race",
+          "outer_race",
+          "ball"
+        ],
+        "matrix": [
+          [
+            5,
+            0,
+            0,
+            5
+          ],
+          [
+            0,
+            40,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            37,
+            0
+          ],
+          [
+            0,
+            3,
+            34,
+            3
+          ]
+        ]
+      },
+      "n": 130,
+      "alarm_threshold": 0.7,
+      "alarm_detection_recall": 1.0,
+      "alarm_false_alarm_rate": 0.0
+    },
+    "top_features": [
+      {
+        "feature": "BPFI_1x",
+        "importance": 0.191
+      },
+      {
+        "feature": "BPFO_1x",
+        "importance": 0.087
+      },
+      {
+        "feature": "BPFO_2x",
+        "importance": 0.084
+      },
+      {
+        "feature": "band_kurtosis",
+        "importance": 0.061
+      },
+      {
+        "feature": "BPFO_3x",
+        "importance": 0.057
+      },
+      {
+        "feature": "BSF2_1x",
+        "importance": 0.055
+      }
+    ],
+    "seconds": 6.6,
+    "registered": "bearing-fault-classifier"
+  },
+  "cmapss_fd001": {
+    "rmse_cycles_without_engine_age": 13.33,
+    "dataset": "NASA C-MAPSS FD001 (100 train / 100 test engines)",
+    "protocol": "piece-wise linear RUL capped at 125; last cycle of each test engine",
+    "rmse_cycles": 11.94,
+    "phm08_score": 217.5,
+    "mae_cycles": 8.61,
+    "within_20_cycles": 0.92,
+    "baseline_predict_mean_rmse": 41.94,
+    "train_samples": 20631,
+    "seconds": 149.7
+  }
+}

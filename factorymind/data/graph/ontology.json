@@ -1,0 +1,1905 @@
+{
+  "_comment": "Maintenance knowledge graph seed. Curated from the OEM manuals and SOPs in data/. Loaded into Neo4j (or the in-memory graph) by app/graph/builder.py, then enriched with machines and maintenance events from the database.",
+  "signals": {
+    "vibration_mm_s": {
+      "name": "Vibration",
+      "unit": "mm/s RMS"
+    },
+    "temperature_c": {
+      "name": "Bearing / body temperature",
+      "unit": "°C"
+    },
+    "current_a": {
+      "name": "Motor current",
+      "unit": "A"
+    },
+    "pressure_bar": {
+      "name": "Pressure",
+      "unit": "bar"
+    },
+    "rpm": {
+      "name": "Speed",
+      "unit": "rpm"
+    }
+  },
+  "symptoms": {
+    "high_vibration": {
+      "name": "High vibration",
+      "signal": "vibration_mm_s",
+      "direction": "high",
+      "aliases": [
+        "high vibration",
+        "vibration",
+        "vibrating",
+        "shaking",
+        "shake",
+        "rough running",
+        "vibrates"
+      ]
+    },
+    "axial_vibration": {
+      "name": "High axial vibration",
+      "aliases": [
+        "axial vibration",
+        "axial direction",
+        "axial"
+      ]
+    },
+    "high_bearing_temp": {
+      "name": "High bearing temperature",
+      "signal": "temperature_c",
+      "direction": "high",
+      "aliases": [
+        "bearing hot",
+        "bearing temperature",
+        "bearing overheating",
+        "hot bearing",
+        "bearing is hot",
+        "bearing housing hot"
+      ]
+    },
+    "overheating": {
+      "name": "Overheating",
+      "signal": "temperature_c",
+      "direction": "high",
+      "aliases": [
+        "overheating",
+        "overheat",
+        "high temperature",
+        "too hot",
+        "running hot",
+        "discharge temperature",
+        "motor hot",
+        "body temperature",
+        "hot spot",
+        "hotspot",
+        "hot",
+        "heating up",
+        "getting hot",
+        "burning hot"
+      ]
+    },
+    "high_current": {
+      "name": "High motor current / overload",
+      "signal": "current_a",
+      "direction": "high",
+      "aliases": [
+        "high current",
+        "overcurrent",
+        "over current",
+        "overload",
+        "tripping",
+        "trips",
+        "tripped",
+        "amps high",
+        "drawing more current"
+      ]
+    },
+    "current_unbalance": {
+      "name": "Phase current unbalance",
+      "aliases": [
+        "current unbalance",
+        "current imbalance",
+        "phase unbalance",
+        "single phasing",
+        "single-phasing"
+      ]
+    },
+    "insulation_low": {
+      "name": "Low insulation resistance / earth fault",
+      "aliases": [
+        "insulation",
+        "megger low",
+        "earth fault",
+        "ground fault",
+        "burning smell",
+        "smell of burning"
+      ]
+    },
+    "low_pressure": {
+      "name": "Low pressure / low flow",
+      "signal": "pressure_bar",
+      "direction": "low",
+      "aliases": [
+        "low pressure",
+        "low discharge pressure",
+        "low flow",
+        "pressure drop",
+        "pressure dropping",
+        "less flow",
+        "not enough air",
+        "air pressure low"
+      ]
+    },
+    "noise_grinding": {
+      "name": "Grinding / rumbling noise",
+      "aliases": [
+        "grinding",
+        "rumbling",
+        "growling",
+        "noisy",
+        "noise",
+        "abnormal sound",
+        "unusual sound",
+        "screeching"
+      ]
+    },
+    "impulsive_noise": {
+      "name": "Impulsive clicking noise",
+      "aliases": [
+        "clicking",
+        "knocking",
+        "ticking",
+        "impacts",
+        "rattling"
+      ]
+    },
+    "cavitation_noise": {
+      "name": "Gravel-like crackling noise at suction",
+      "aliases": [
+        "gravel",
+        "crackling",
+        "cavitation",
+        "marbles",
+        "popping"
+      ]
+    },
+    "leakage": {
+      "name": "Leakage",
+      "aliases": [
+        "leak",
+        "leaking",
+        "dripping",
+        "drip",
+        "seal leak",
+        "oil leak",
+        "water leak",
+        "puddle"
+      ]
+    },
+    "belt_mistracking": {
+      "name": "Belt mistracking",
+      "aliases": [
+        "mistracking",
+        "belt running to one side",
+        "running to one side",
+        "belt off track",
+        "belt drifting",
+        "belt sway"
+      ]
+    },
+    "belt_slip": {
+      "name": "Belt slipping",
+      "aliases": [
+        "slipping",
+        "belt slip",
+        "slip",
+        "squeal",
+        "squealing"
+      ]
+    },
+    "speed_drop": {
+      "name": "Speed drop",
+      "signal": "rpm",
+      "direction": "low",
+      "aliases": [
+        "speed drop",
+        "low rpm",
+        "slowing",
+        "slows down",
+        "zero speed"
+      ]
+    },
+    "chatter": {
+      "name": "Chatter / poor surface finish",
+      "aliases": [
+        "chatter",
+        "chatter marks",
+        "poor surface finish",
+        "bad finish",
+        "waviness"
+      ]
+    },
+    "tool_clamp_fault": {
+      "name": "Tool clamp not confirmed",
+      "aliases": [
+        "tool clamp",
+        "unclamp",
+        "drawbar",
+        "tool not clamped",
+        "tool release"
+      ]
+    },
+    "oil_contamination": {
+      "name": "Dark / contaminated oil",
+      "aliases": [
+        "dark oil",
+        "black oil",
+        "contaminated oil",
+        "sludge",
+        "milky oil"
+      ]
+    },
+    "separator_dp_high": {
+      "name": "Separator differential pressure high",
+      "aliases": [
+        "separator differential",
+        "separator dp",
+        "oil carry over",
+        "oil carryover",
+        "oil in air"
+      ]
+    },
+    "oil_filter_dp_high": {
+      "name": "Oil filter differential pressure high",
+      "aliases": [
+        "oil filter differential",
+        "oil filter dp",
+        "oil filter blocked"
+      ]
+    },
+    "chiller_alarm": {
+      "name": "Spindle chiller alarm",
+      "aliases": [
+        "chiller alarm",
+        "chiller",
+        "coolant level low"
+      ]
+    },
+    "visible_corrosion": {
+      "name": "Visible rust / corrosion",
+      "aliases": [
+        "rust",
+        "rusted",
+        "corrosion",
+        "corroded"
+      ]
+    }
+  },
+  "error_codes": {
+    "A-102": {
+      "asset_type": "air_compressor",
+      "text": "PX-Logic warning: high element discharge temperature (95 °C)",
+      "symptoms": [
+        "overheating"
+      ]
+    },
+    "S-103": {
+      "asset_type": "air_compressor",
+      "text": "PX-Logic shutdown: element discharge temperature 110 °C",
+      "symptoms": [
+        "overheating"
+      ]
+    },
+    "A-110": {
+      "asset_type": "air_compressor",
+      "text": "PX-Logic warning: separator differential pressure above 1.0 bar",
+      "symptoms": [
+        "separator_dp_high",
+        "high_current"
+      ]
+    },
+    "A-115": {
+      "asset_type": "air_compressor",
+      "text": "PX-Logic warning: oil filter differential pressure above 1.0 bar",
+      "symptoms": [
+        "oil_filter_dp_high",
+        "overheating"
+      ]
+    },
+    "S-120": {
+      "asset_type": "air_compressor",
+      "text": "PX-Logic shutdown: main motor overload",
+      "symptoms": [
+        "high_current"
+      ]
+    },
+    "A-130": {
+      "asset_type": "air_compressor",
+      "text": "PX-Logic warning: cooling fan motor overload",
+      "symptoms": [
+        "overheating"
+      ]
+    },
+    "SP-2001": {
+      "asset_type": "cnc_spindle",
+      "text": "Spindle overheat (housing above 55 °C)",
+      "symptoms": [
+        "overheating"
+      ]
+    },
+    "SP-2003": {
+      "asset_type": "cnc_spindle",
+      "text": "Spindle vibration high",
+      "symptoms": [
+        "high_vibration"
+      ]
+    },
+    "SP-2010": {
+      "asset_type": "cnc_spindle",
+      "text": "Tool clamp not confirmed (drawbar)",
+      "symptoms": [
+        "tool_clamp_fault",
+        "chatter"
+      ]
+    },
+    "SP-2020": {
+      "asset_type": "cnc_spindle",
+      "text": "Spindle chiller alarm",
+      "symptoms": [
+        "chiller_alarm",
+        "overheating"
+      ]
+    },
+    "MPR-49": {
+      "asset_type": "induction_motor",
+      "text": "Motor protection relay: thermal overload trip (ANSI 49)",
+      "symptoms": [
+        "high_current",
+        "overheating"
+      ]
+    },
+    "MPR-46": {
+      "asset_type": "induction_motor",
+      "text": "Motor protection relay: negative sequence / current unbalance (ANSI 46)",
+      "symptoms": [
+        "current_unbalance",
+        "high_current"
+      ]
+    },
+    "MPR-50N": {
+      "asset_type": "induction_motor",
+      "text": "Motor protection relay: earth fault (ANSI 50N)",
+      "symptoms": [
+        "insulation_low"
+      ]
+    },
+    "BSS-TRIP": {
+      "asset_type": "conveyor",
+      "text": "Belt sway switch tripped",
+      "symptoms": [
+        "belt_mistracking"
+      ]
+    },
+    "ZSS-TRIP": {
+      "asset_type": "conveyor",
+      "text": "Zero speed switch tripped",
+      "symptoms": [
+        "belt_slip",
+        "speed_drop"
+      ]
+    }
+  },
+  "sops": {
+    "SOP-SAF-001": {
+      "name": "Lockout-Tagout (LOTO) and Energy Isolation",
+      "source": "SOP-SAF-001_lockout_tagout.md"
+    },
+    "SOP-MECH-002": {
+      "name": "Rolling Bearing Replacement",
+      "source": "SOP-MECH-002_bearing_replacement.md"
+    },
+    "SOP-MECH-004": {
+      "name": "Laser Shaft Alignment",
+      "source": "SOP-MECH-004_shaft_alignment.md"
+    },
+    "SOP-CM-003": {
+      "name": "Vibration Measurement and Severity Assessment",
+      "source": "SOP-CM-003_vibration_measurement.md"
+    }
+  },
+  "spare_parts": {
+    "AF-BRG-150": {
+      "name": "Pump bearing kit 6309 C3 + 6311 C3",
+      "cost_inr": 18500,
+      "lead_time_days": 3,
+      "stock": 0
+    },
+    "AF-MS-55": {
+      "name": "Cartridge mechanical seal (AF-150)",
+      "cost_inr": 24000,
+      "lead_time_days": 7,
+      "stock": 1
+    },
+    "AF-WR-150": {
+      "name": "Wear ring set (AF-150)",
+      "cost_inr": 9500,
+      "lead_time_days": 10,
+      "stock": 0
+    },
+    "CPL-SP-42": {
+      "name": "Coupling spider insert",
+      "cost_inr": 1200,
+      "lead_time_days": 2,
+      "stock": 4
+    },
+    "SHIM-KIT": {
+      "name": "Stainless steel alignment shim kit",
+      "cost_inr": 1500,
+      "lead_time_days": 2,
+      "stock": 3
+    },
+    "BD-BRG-315": {
+      "name": "Motor bearing set 6319 C3 + 6316 C3",
+      "cost_inr": 42000,
+      "lead_time_days": 10,
+      "stock": 1
+    },
+    "BD-BRG-280": {
+      "name": "Motor bearing set 6317 C3 + 6314 C3",
+      "cost_inr": 31000,
+      "lead_time_days": 7,
+      "stock": 1
+    },
+    "BD-FAN-315": {
+      "name": "Motor external cooling fan",
+      "cost_inr": 8000,
+      "lead_time_days": 5,
+      "stock": 1
+    },
+    "PX-AF-75": {
+      "name": "Compressor air filter element",
+      "cost_inr": 6500,
+      "lead_time_days": 3,
+      "stock": 2
+    },
+    "PX-OF-75": {
+      "name": "Compressor oil filter",
+      "cost_inr": 3800,
+      "lead_time_days": 3,
+      "stock": 3
+    },
+    "PX-OS-75": {
+      "name": "Compressor oil separator element",
+      "cost_inr": 21000,
+      "lead_time_days": 5,
+      "stock": 1
+    },
+    "PX-TV-71": {
+      "name": "Thermostatic valve kit (71 °C)",
+      "cost_inr": 7200,
+      "lead_time_days": 14,
+      "stock": 0
+    },
+    "PX-SYNTH-46": {
+      "name": "PX-Synth 46 compressor oil, 20 L",
+      "cost_inr": 16000,
+      "lead_time_days": 4,
+      "stock": 2
+    },
+    "PT-SP-12K": {
+      "name": "Spindle cartridge exchange unit 12k",
+      "cost_inr": 650000,
+      "lead_time_days": 21,
+      "stock": 0
+    },
+    "PT-DS-40": {
+      "name": "Drawbar disc spring pack",
+      "cost_inr": 12000,
+      "lead_time_days": 7,
+      "stock": 1
+    },
+    "PT-PV-8PK": {
+      "name": "Spindle poly-V drive belt",
+      "cost_inr": 2400,
+      "lead_time_days": 3,
+      "stock": 2
+    },
+    "MX-LAG-1200": {
+      "name": "Drive pulley lagging 1200 mm",
+      "cost_inr": 18000,
+      "lead_time_days": 14,
+      "stock": 0
+    },
+    "MX-IDL-1200": {
+      "name": "Return idler roller 1200 mm",
+      "cost_inr": 1900,
+      "lead_time_days": 3,
+      "stock": 6
+    },
+    "UCP-215": {
+      "name": "Plummer block bearing UCP 215",
+      "cost_inr": 4200,
+      "lead_time_days": 3,
+      "stock": 2
+    },
+    "VG220-20L": {
+      "name": "ISO VG 220 gear oil, 20 L",
+      "cost_inr": 7500,
+      "lead_time_days": 3,
+      "stock": 2
+    }
+  },
+  "asset_types": {
+    "centrifugal_pump": {
+      "name": "Centrifugal pump",
+      "sensor_mounts": {
+        "vibration_mm_s": "de_bearing",
+        "temperature_c": "de_bearing",
+        "current_a": "drive_motor",
+        "pressure_bar": "impeller",
+        "rpm": "drive_motor"
+      },
+      "components": {
+        "drive_motor": {
+          "name": "Drive motor",
+          "aliases": [
+            "motor"
+          ],
+          "layout": [
+            10,
+            70,
+            120,
+            80
+          ]
+        },
+        "coupling": {
+          "name": "Coupling",
+          "aliases": [
+            "coupling",
+            "spider",
+            "coupling insert"
+          ],
+          "layout": [
+            140,
+            90,
+            50,
+            40
+          ]
+        },
+        "de_bearing": {
+          "name": "DE bearing (6309)",
+          "aliases": [
+            "de bearing",
+            "drive end bearing",
+            "6309",
+            "drive-end bearing"
+          ],
+          "layout": [
+            200,
+            75,
+            70,
+            70
+          ],
+          "bearing": "6309 C3"
+        },
+        "nde_bearing": {
+          "name": "NDE bearing (6311)",
+          "aliases": [
+            "nde bearing",
+            "non drive end bearing",
+            "6311",
+            "non-drive-end bearing"
+          ],
+          "layout": [
+            280,
+            75,
+            70,
+            70
+          ],
+          "bearing": "6311 C3"
+        },
+        "mechanical_seal": {
+          "name": "Mechanical seal",
+          "aliases": [
+            "seal",
+            "mechanical seal",
+            "gland"
+          ],
+          "layout": [
+            360,
+            80,
+            60,
+            60
+          ]
+        },
+        "impeller": {
+          "name": "Impeller & wear rings",
+          "aliases": [
+            "impeller",
+            "wear ring",
+            "wear rings",
+            "casing"
+          ],
+          "layout": [
+            430,
+            50,
+            100,
+            120
+          ]
+        },
+        "suction_strainer": {
+          "name": "Suction strainer",
+          "aliases": [
+            "strainer",
+            "suction strainer",
+            "suction filter"
+          ],
+          "layout": [
+            540,
+            85,
+            50,
+            50
+          ]
+        }
+      },
+      "procedures": {
+        "pump_replace_bearings": {
+          "name": "Replace pump bearings DE + NDE",
+          "sops": [
+            "SOP-SAF-001",
+            "SOP-MECH-002"
+          ],
+          "parts": [
+            "AF-BRG-150"
+          ],
+          "doc": [
+            "centrifugal_pump_manual.md",
+            "Bearing overheating"
+          ]
+        },
+        "pump_purge_grease": {
+          "name": "Purge excess grease and correct re-greasing quantity",
+          "sops": [],
+          "parts": [],
+          "doc": [
+            "centrifugal_pump_manual.md",
+            "Every 2000 operating hours"
+          ]
+        },
+        "pump_laser_alignment": {
+          "name": "Laser shaft alignment + soft-foot check",
+          "sops": [
+            "SOP-SAF-001",
+            "SOP-MECH-004"
+          ],
+          "parts": [
+            "CPL-SP-42",
+            "SHIM-KIT"
+          ],
+          "doc": [
+            "centrifugal_pump_manual.md",
+            "High vibration"
+          ]
+        },
+        "pump_fix_suction": {
+          "name": "Clear suction strainer, open suction valve fully (NPSH)",
+          "sops": [
+            "SOP-SAF-001"
+          ],
+          "parts": [],
+          "doc": [
+            "centrifugal_pump_manual.md",
+            "Low discharge pressure"
+          ]
+        },
+        "pump_replace_seal": {
+          "name": "Replace cartridge mechanical seal",
+          "sops": [
+            "SOP-SAF-001"
+          ],
+          "parts": [
+            "AF-MS-55"
+          ],
+          "doc": [
+            "centrifugal_pump_manual.md",
+            "Mechanical seal leakage"
+          ]
+        },
+        "pump_replace_wear_rings": {
+          "name": "Measure clearance and replace wear rings",
+          "sops": [
+            "SOP-SAF-001"
+          ],
+          "parts": [
+            "AF-WR-150"
+          ],
+          "doc": [
+            "centrifugal_pump_manual.md",
+            "Low discharge pressure"
+          ]
+        }
+      },
+      "failure_modes": {
+        "pump_bearing_wear": {
+          "name": "Rolling bearing wear / spalling",
+          "component": "de_bearing",
+          "symptoms": {
+            "high_vibration": 0.9,
+            "high_bearing_temp": 0.8,
+            "noise_grinding": 0.6,
+            "impulsive_noise": 0.8
+          },
+          "procedure": "pump_replace_bearings",
+          "severity": "high",
+          "repair_hours": 6,
+          "breakdown_hours": 14,
+          "collateral_factor": 1.8,
+          "keywords": [
+            "spalling",
+            "bearing failure",
+            "bearings failing",
+            "replaced de and nde bearings",
+            "bearing defect"
+          ]
+        },
+        "pump_overgreasing": {
+          "name": "Over-greasing of bearing",
+          "component": "de_bearing",
+          "symptoms": {
+            "high_bearing_temp": 0.9
+          },
+          "procedure": "pump_purge_grease",
+          "severity": "low",
+          "repair_hours": 1,
+          "breakdown_hours": 3,
+          "collateral_factor": 1.2,
+          "keywords": [
+            "over-greasing",
+            "over greasing",
+            "excess grease"
+          ]
+        },
+        "pump_misalignment": {
+          "name": "Shaft misalignment / worn coupling",
+          "component": "coupling",
+          "symptoms": {
+            "high_vibration": 0.8,
+            "axial_vibration": 0.9,
+            "high_bearing_temp": 0.3
+          },
+          "procedure": "pump_laser_alignment",
+          "severity": "medium",
+          "repair_hours": 3,
+          "breakdown_hours": 8,
+          "collateral_factor": 1.5,
+          "keywords": [
+            "misalignment",
+            "realigned",
+            "soft foot"
+          ]
+        },
+        "pump_cavitation": {
+          "name": "Cavitation (insufficient NPSH)",
+          "component": "impeller",
+          "symptoms": {
+            "cavitation_noise": 0.95,
+            "low_pressure": 0.6,
+            "high_vibration": 0.4
+          },
+          "procedure": "pump_fix_suction",
+          "severity": "medium",
+          "repair_hours": 1,
+          "breakdown_hours": 6,
+          "collateral_factor": 1.6,
+          "keywords": [
+            "cavitation",
+            "suction valve"
+          ]
+        },
+        "pump_strainer_clog": {
+          "name": "Clogged suction strainer",
+          "component": "suction_strainer",
+          "symptoms": {
+            "low_pressure": 0.85,
+            "cavitation_noise": 0.4
+          },
+          "procedure": "pump_fix_suction",
+          "severity": "low",
+          "repair_hours": 2,
+          "breakdown_hours": 4,
+          "collateral_factor": 1.1,
+          "keywords": [
+            "strainer"
+          ]
+        },
+        "pump_seal_failure": {
+          "name": "Mechanical seal failure",
+          "component": "mechanical_seal",
+          "symptoms": {
+            "leakage": 0.95,
+            "high_vibration": 0.2
+          },
+          "procedure": "pump_replace_seal",
+          "severity": "medium",
+          "repair_hours": 4,
+          "breakdown_hours": 10,
+          "collateral_factor": 1.3,
+          "keywords": [
+            "seal faces",
+            "seal leaking",
+            "cartridge seal"
+          ]
+        },
+        "pump_impeller_wear": {
+          "name": "Impeller / wear-ring wear",
+          "component": "impeller",
+          "symptoms": {
+            "low_pressure": 0.8
+          },
+          "procedure": "pump_replace_wear_rings",
+          "severity": "medium",
+          "repair_hours": 6,
+          "breakdown_hours": 10,
+          "collateral_factor": 1.2,
+          "keywords": [
+            "wear ring",
+            "impeller worn"
+          ]
+        }
+      }
+    },
+    "induction_motor": {
+      "name": "Induction motor",
+      "sensor_mounts": {
+        "vibration_mm_s": "motor_bearings",
+        "temperature_c": "motor_bearings",
+        "current_a": "stator_winding",
+        "rpm": "rotor"
+      },
+      "components": {
+        "cooling_fan": {
+          "name": "External cooling fan & fins",
+          "aliases": [
+            "fan",
+            "cooling fan",
+            "fins",
+            "fan cowl",
+            "cooling fins"
+          ],
+          "layout": [
+            10,
+            70,
+            80,
+            80
+          ]
+        },
+        "stator_winding": {
+          "name": "Stator winding",
+          "aliases": [
+            "winding",
+            "stator",
+            "insulation"
+          ],
+          "layout": [
+            100,
+            40,
+            220,
+            140
+          ]
+        },
+        "rotor": {
+          "name": "Rotor",
+          "aliases": [
+            "rotor",
+            "rotor bars"
+          ],
+          "layout": [
+            150,
+            85,
+            120,
+            50
+          ]
+        },
+        "motor_bearings": {
+          "name": "Bearings DE/NDE",
+          "aliases": [
+            "bearing",
+            "bearings",
+            "de bearing",
+            "6319",
+            "6316",
+            "6317",
+            "6314"
+          ],
+          "layout": [
+            330,
+            75,
+            70,
+            70
+          ],
+          "bearing": "6319 C3"
+        },
+        "mounting": {
+          "name": "Feet, base & coupling",
+          "aliases": [
+            "foot",
+            "feet",
+            "soft foot",
+            "base",
+            "coupling",
+            "foundation"
+          ],
+          "layout": [
+            410,
+            90,
+            120,
+            40
+          ]
+        },
+        "protection": {
+          "name": "Overload relay / feeder",
+          "aliases": [
+            "relay",
+            "overload relay",
+            "feeder",
+            "mcc"
+          ],
+          "layout": [
+            540,
+            70,
+            50,
+            80
+          ]
+        }
+      },
+      "procedures": {
+        "motor_replace_bearings": {
+          "name": "Replace motor bearings",
+          "sops": [
+            "SOP-SAF-001",
+            "SOP-MECH-002"
+          ],
+          "parts": [
+            "BD-BRG-315"
+          ],
+          "doc": [
+            "induction_motor_manual.md",
+            "High vibration"
+          ]
+        },
+        "motor_alignment": {
+          "name": "Correct soft foot and laser-align",
+          "sops": [
+            "SOP-SAF-001",
+            "SOP-MECH-004"
+          ],
+          "parts": [
+            "SHIM-KIT",
+            "CPL-SP-42"
+          ],
+          "doc": [
+            "induction_motor_manual.md",
+            "High vibration"
+          ]
+        },
+        "motor_clean_cooling": {
+          "name": "Clean cooling fins and fan cowl; check fan",
+          "sops": [
+            "SOP-SAF-001"
+          ],
+          "parts": [],
+          "doc": [
+            "induction_motor_manual.md",
+            "Motor overheating"
+          ]
+        },
+        "motor_check_supply": {
+          "name": "Check supply voltage / phase currents and relay setting",
+          "sops": [
+            "SOP-SAF-001"
+          ],
+          "parts": [],
+          "doc": [
+            "induction_motor_manual.md",
+            "Motor trips on overload"
+          ]
+        },
+        "motor_rewind_or_dry": {
+          "name": "Megger, dry out or rewind winding",
+          "sops": [
+            "SOP-SAF-001"
+          ],
+          "parts": [],
+          "doc": [
+            "induction_motor_manual.md",
+            "Insulation resistance"
+          ]
+        },
+        "motor_mcsa": {
+          "name": "Motor current signature analysis for rotor bars",
+          "sops": [],
+          "parts": [],
+          "doc": [
+            "induction_motor_manual.md",
+            "High vibration"
+          ]
+        }
+      },
+      "failure_modes": {
+        "motor_bearing_wear": {
+          "name": "Motor bearing wear",
+          "component": "motor_bearings",
+          "symptoms": {
+            "high_vibration": 0.85,
+            "high_bearing_temp": 0.8,
+            "noise_grinding": 0.6,
+            "impulsive_noise": 0.8
+          },
+          "procedure": "motor_replace_bearings",
+          "severity": "high",
+          "repair_hours": 8,
+          "breakdown_hours": 24,
+          "collateral_factor": 2.0,
+          "keywords": [
+            "motor bearing",
+            "bearing failure"
+          ]
+        },
+        "motor_misalignment": {
+          "name": "Misalignment / soft foot",
+          "component": "mounting",
+          "symptoms": {
+            "high_vibration": 0.85,
+            "axial_vibration": 0.9,
+            "high_bearing_temp": 0.3
+          },
+          "procedure": "motor_alignment",
+          "severity": "medium",
+          "repair_hours": 4,
+          "breakdown_hours": 10,
+          "collateral_factor": 1.5,
+          "keywords": [
+            "misalignment",
+            "soft foot",
+            "coupling spider",
+            "coupling insert"
+          ]
+        },
+        "motor_blocked_cooling": {
+          "name": "Blocked cooling / fan damage",
+          "component": "cooling_fan",
+          "symptoms": {
+            "overheating": 0.9,
+            "high_current": 0.15
+          },
+          "procedure": "motor_clean_cooling",
+          "severity": "medium",
+          "repair_hours": 2,
+          "breakdown_hours": 30,
+          "collateral_factor": 2.5,
+          "keywords": [
+            "fins clogged",
+            "cooling fins",
+            "fan cowl"
+          ]
+        },
+        "motor_supply_fault": {
+          "name": "Supply unbalance / single phasing / relay setting",
+          "component": "protection",
+          "symptoms": {
+            "high_current": 0.85,
+            "current_unbalance": 0.95,
+            "overheating": 0.6
+          },
+          "procedure": "motor_check_supply",
+          "severity": "high",
+          "repair_hours": 2,
+          "breakdown_hours": 30,
+          "collateral_factor": 3.0,
+          "keywords": [
+            "relay set",
+            "overload relay",
+            "single phasing"
+          ]
+        },
+        "motor_insulation_failure": {
+          "name": "Winding insulation failure",
+          "component": "stator_winding",
+          "symptoms": {
+            "insulation_low": 0.95,
+            "overheating": 0.4
+          },
+          "procedure": "motor_rewind_or_dry",
+          "severity": "high",
+          "repair_hours": 48,
+          "breakdown_hours": 96,
+          "collateral_factor": 1.5,
+          "keywords": [
+            "insulation",
+            "megger",
+            "earth fault"
+          ]
+        },
+        "motor_broken_rotor_bars": {
+          "name": "Broken rotor bars",
+          "component": "rotor",
+          "symptoms": {
+            "high_vibration": 0.5,
+            "high_current": 0.5,
+            "speed_drop": 0.6,
+            "noise_grinding": 0.3
+          },
+          "procedure": "motor_mcsa",
+          "severity": "high",
+          "repair_hours": 40,
+          "breakdown_hours": 96,
+          "collateral_factor": 1.5,
+          "keywords": [
+            "rotor bar"
+          ]
+        }
+      }
+    },
+    "air_compressor": {
+      "name": "Rotary screw air compressor",
+      "sensor_mounts": {
+        "vibration_mm_s": "airend",
+        "temperature_c": "oil_cooler",
+        "current_a": "main_motor",
+        "pressure_bar": "separator",
+        "rpm": "main_motor"
+      },
+      "components": {
+        "air_filter": {
+          "name": "Air filter",
+          "aliases": [
+            "air filter",
+            "intake filter"
+          ],
+          "layout": [
+            10,
+            30,
+            70,
+            50
+          ]
+        },
+        "main_motor": {
+          "name": "Main motor",
+          "aliases": [
+            "motor",
+            "main motor"
+          ],
+          "layout": [
+            10,
+            110,
+            120,
+            80
+          ]
+        },
+        "airend": {
+          "name": "Screw element (airend)",
+          "aliases": [
+            "airend",
+            "element",
+            "screw element",
+            "rotors"
+          ],
+          "layout": [
+            150,
+            80,
+            120,
+            100
+          ]
+        },
+        "separator": {
+          "name": "Oil separator",
+          "aliases": [
+            "separator",
+            "separator element"
+          ],
+          "layout": [
+            290,
+            60,
+            80,
+            120
+          ]
+        },
+        "oil_filter": {
+          "name": "Oil filter",
+          "aliases": [
+            "oil filter"
+          ],
+          "layout": [
+            390,
+            140,
+            60,
+            50
+          ]
+        },
+        "thermostatic_valve": {
+          "name": "Thermostatic valve",
+          "aliases": [
+            "thermostatic valve",
+            "thermostat",
+            "thermal valve"
+          ],
+          "layout": [
+            390,
+            60,
+            60,
+            50
+          ]
+        },
+        "oil_cooler": {
+          "name": "Oil cooler & fan",
+          "aliases": [
+            "cooler",
+            "oil cooler",
+            "aftercooler",
+            "cooling fan",
+            "radiator"
+          ],
+          "layout": [
+            470,
+            40,
+            120,
+            140
+          ]
+        }
+      },
+      "procedures": {
+        "comp_clean_cooler": {
+          "name": "Clean oil cooler / aftercooler, check fan and room ventilation",
+          "sops": [
+            "SOP-SAF-001"
+          ],
+          "parts": [],
+          "doc": [
+            "air_compressor_manual.md",
+            "High discharge temperature"
+          ]
+        },
+        "comp_top_up_oil": {
+          "name": "Check and top up compressor oil",
+          "sops": [
+            "SOP-SAF-001"
+          ],
+          "parts": [
+            "PX-SYNTH-46"
+          ],
+          "doc": [
+            "air_compressor_manual.md",
+            "High discharge temperature"
+          ]
+        },
+        "comp_replace_thermostat": {
+          "name": "Test / replace thermostatic valve",
+          "sops": [
+            "SOP-SAF-001"
+          ],
+          "parts": [
+            "PX-TV-71"
+          ],
+          "doc": [
+            "air_compressor_manual.md",
+            "High discharge temperature"
+          ]
+        },
+        "comp_replace_oil_filter": {
+          "name": "Replace oil filter",
+          "sops": [
+            "SOP-SAF-001"
+          ],
+          "parts": [
+            "PX-OF-75"
+          ],
+          "doc": [
+            "air_compressor_manual.md",
+            "Every 2000 hours"
+          ]
+        },
+        "comp_replace_separator": {
+          "name": "Replace oil separator element",
+          "sops": [
+            "SOP-SAF-001"
+          ],
+          "parts": [
+            "PX-OS-75"
+          ],
+          "doc": [
+            "air_compressor_manual.md",
+            "Motor current high"
+          ]
+        },
+        "comp_replace_air_filter": {
+          "name": "Replace air filter",
+          "sops": [
+            "SOP-SAF-001"
+          ],
+          "parts": [
+            "PX-AF-75"
+          ],
+          "doc": [
+            "air_compressor_manual.md",
+            "Low delivery pressure"
+          ]
+        },
+        "comp_leak_survey": {
+          "name": "Ultrasonic leak survey of air network",
+          "sops": [],
+          "parts": [],
+          "doc": [
+            "air_compressor_manual.md",
+            "Low delivery pressure"
+          ]
+        },
+        "comp_airend_overhaul": {
+          "name": "Airend bearing overhaul (authorised service)",
+          "sops": [
+            "SOP-SAF-001"
+          ],
+          "parts": [],
+          "doc": [
+            "air_compressor_manual.md",
+            "Every 24000 hours"
+          ]
+        }
+      },
+      "failure_modes": {
+        "comp_cooler_fouling": {
+          "name": "Fouled oil cooler / poor ventilation",
+          "component": "oil_cooler",
+          "symptoms": {
+            "overheating": 0.9,
+            "high_current": 0.35
+          },
+          "procedure": "comp_clean_cooler",
+          "severity": "medium",
+          "repair_hours": 3,
+          "breakdown_hours": 8,
+          "collateral_factor": 1.4,
+          "keywords": [
+            "oil cooler",
+            "cooler fins",
+            "exhaust fan",
+            "cooler"
+          ]
+        },
+        "comp_low_oil": {
+          "name": "Low oil level",
+          "component": "airend",
+          "symptoms": {
+            "overheating": 0.75,
+            "noise_grinding": 0.3
+          },
+          "procedure": "comp_top_up_oil",
+          "severity": "high",
+          "repair_hours": 1,
+          "breakdown_hours": 72,
+          "collateral_factor": 4.0,
+          "keywords": [
+            "oil level",
+            "low oil"
+          ]
+        },
+        "comp_thermostat_fault": {
+          "name": "Thermostatic valve stuck",
+          "component": "thermostatic_valve",
+          "symptoms": {
+            "overheating": 0.7
+          },
+          "procedure": "comp_replace_thermostat",
+          "severity": "medium",
+          "repair_hours": 2,
+          "breakdown_hours": 8,
+          "collateral_factor": 1.3,
+          "keywords": [
+            "thermostatic"
+          ]
+        },
+        "comp_oil_filter_clogged": {
+          "name": "Clogged oil filter",
+          "component": "oil_filter",
+          "symptoms": {
+            "oil_filter_dp_high": 0.95,
+            "overheating": 0.55
+          },
+          "procedure": "comp_replace_oil_filter",
+          "severity": "low",
+          "repair_hours": 1,
+          "breakdown_hours": 6,
+          "collateral_factor": 1.3,
+          "keywords": [
+            "oil filter"
+          ]
+        },
+        "comp_separator_blocked": {
+          "name": "Blocked oil separator",
+          "component": "separator",
+          "symptoms": {
+            "separator_dp_high": 0.95,
+            "high_current": 0.75,
+            "low_pressure": 0.3
+          },
+          "procedure": "comp_replace_separator",
+          "severity": "medium",
+          "repair_hours": 3,
+          "breakdown_hours": 8,
+          "collateral_factor": 1.2,
+          "keywords": [
+            "separator"
+          ]
+        },
+        "comp_air_filter_blocked": {
+          "name": "Blocked air filter",
+          "component": "air_filter",
+          "symptoms": {
+            "low_pressure": 0.7
+          },
+          "procedure": "comp_replace_air_filter",
+          "severity": "low",
+          "repair_hours": 0.5,
+          "breakdown_hours": 2,
+          "collateral_factor": 1.1,
+          "keywords": [
+            "air filter"
+          ]
+        },
+        "comp_air_leaks": {
+          "name": "Leaks in distribution network",
+          "component": "separator",
+          "symptoms": {
+            "low_pressure": 0.8,
+            "leakage": 0.5
+          },
+          "procedure": "comp_leak_survey",
+          "severity": "low",
+          "repair_hours": 4,
+          "breakdown_hours": 4,
+          "collateral_factor": 1.0,
+          "keywords": [
+            "leak survey",
+            "air leaks"
+          ]
+        },
+        "comp_airend_bearing_wear": {
+          "name": "Airend bearing wear",
+          "component": "airend",
+          "symptoms": {
+            "high_vibration": 0.85,
+            "noise_grinding": 0.7,
+            "impulsive_noise": 0.7,
+            "overheating": 0.3
+          },
+          "procedure": "comp_airend_overhaul",
+          "severity": "high",
+          "repair_hours": 24,
+          "breakdown_hours": 120,
+          "collateral_factor": 2.5,
+          "keywords": [
+            "element bearing",
+            "airend"
+          ]
+        }
+      }
+    },
+    "cnc_spindle": {
+      "name": "CNC machining-centre spindle",
+      "sensor_mounts": {
+        "vibration_mm_s": "spindle_bearings",
+        "temperature_c": "spindle_bearings",
+        "current_a": "spindle_motor",
+        "rpm": "spindle_motor"
+      },
+      "components": {
+        "spindle_motor": {
+          "name": "Spindle motor",
+          "aliases": [
+            "spindle motor"
+          ],
+          "layout": [
+            10,
+            60,
+            110,
+            90
+          ]
+        },
+        "drive_belt": {
+          "name": "Poly-V drive belt",
+          "aliases": [
+            "belt",
+            "drive belt",
+            "poly-v"
+          ],
+          "layout": [
+            130,
+            85,
+            80,
+            40
+          ]
+        },
+        "spindle_bearings": {
+          "name": "Spindle bearings 7014/7012",
+          "aliases": [
+            "spindle bearing",
+            "spindle bearings",
+            "7014",
+            "7012",
+            "spindle"
+          ],
+          "layout": [
+            220,
+            50,
+            150,
+            110
+          ],
+          "bearing": "7014"
+        },
+        "drawbar": {
+          "name": "Drawbar & disc springs",
+          "aliases": [
+            "drawbar",
+            "disc spring",
+            "pull stud",
+            "clamp"
+          ],
+          "layout": [
+            380,
+            75,
+            100,
+            60
+          ]
+        },
+        "chiller": {
+          "name": "Spindle chiller",
+          "aliases": [
+            "chiller",
+            "coolant"
+          ],
+          "layout": [
+            490,
+            50,
+            100,
+            110
+          ]
+        }
+      },
+      "procedures": {
+        "cnc_replace_cartridge": {
+          "name": "Replace spindle cartridge (exchange unit)",
+          "sops": [
+            "SOP-SAF-001"
+          ],
+          "parts": [
+            "PT-SP-12K"
+          ],
+          "doc": [
+            "cnc_spindle_manual.md",
+            "Spindle running hot"
+          ]
+        },
+        "cnc_replace_disc_springs": {
+          "name": "Measure drawbar force; replace disc spring pack",
+          "sops": [
+            "SOP-SAF-001"
+          ],
+          "parts": [
+            "PT-DS-40"
+          ],
+          "doc": [
+            "cnc_spindle_manual.md",
+            "Spindle vibration"
+          ]
+        },
+        "cnc_replace_belt": {
+          "name": "Inspect / replace spindle drive belt",
+          "sops": [
+            "SOP-SAF-001"
+          ],
+          "parts": [
+            "PT-PV-8PK"
+          ],
+          "doc": [
+            "cnc_spindle_manual.md",
+            "Spindle vibration"
+          ]
+        },
+        "cnc_service_chiller": {
+          "name": "Clean chiller filter, check coolant, run warm-up O9001",
+          "sops": [],
+          "parts": [],
+          "doc": [
+            "cnc_spindle_manual.md",
+            "Spindle running hot"
+          ]
+        }
+      },
+      "failure_modes": {
+        "cnc_spindle_bearing_damage": {
+          "name": "Spindle bearing damage / preload loss",
+          "component": "spindle_bearings",
+          "symptoms": {
+            "high_vibration": 0.85,
+            "overheating": 0.7,
+            "noise_grinding": 0.6,
+            "chatter": 0.4
+          },
+          "procedure": "cnc_replace_cartridge",
+          "severity": "high",
+          "repair_hours": 12,
+          "breakdown_hours": 72,
+          "collateral_factor": 1.3,
+          "keywords": [
+            "spindle bearing"
+          ]
+        },
+        "cnc_drawbar_fatigue": {
+          "name": "Drawbar disc spring fatigue (low clamp force)",
+          "component": "drawbar",
+          "symptoms": {
+            "chatter": 0.9,
+            "tool_clamp_fault": 0.9
+          },
+          "procedure": "cnc_replace_disc_springs",
+          "severity": "medium",
+          "repair_hours": 5,
+          "breakdown_hours": 12,
+          "collateral_factor": 1.5,
+          "keywords": [
+            "disc spring",
+            "drawbar"
+          ]
+        },
+        "cnc_belt_wear": {
+          "name": "Worn drive belt",
+          "component": "drive_belt",
+          "symptoms": {
+            "chatter": 0.4,
+            "speed_drop": 0.6,
+            "belt_slip": 0.6
+          },
+          "procedure": "cnc_replace_belt",
+          "severity": "low",
+          "repair_hours": 1,
+          "breakdown_hours": 4,
+          "collateral_factor": 1.1,
+          "keywords": [
+            "belt"
+          ]
+        },
+        "cnc_chiller_fault": {
+          "name": "Chiller fault / no warm-up",
+          "component": "chiller",
+          "symptoms": {
+            "overheating": 0.85,
+            "chiller_alarm": 0.95
+          },
+          "procedure": "cnc_service_chiller",
+          "severity": "medium",
+          "repair_hours": 0.5,
+          "breakdown_hours": 6,
+          "collateral_factor": 2.0,
+          "keywords": [
+            "chiller",
+            "warm-up"
+          ]
+        }
+      }
+    },
+    "conveyor": {
+      "name": "Belt conveyor",
+      "sensor_mounts": {
+        "vibration_mm_s": "pulley_bearings",
+        "temperature_c": "gearbox",
+        "current_a": "drive_unit",
+        "rpm": "drive_unit"
+      },
+      "components": {
+        "drive_unit": {
+          "name": "Geared motor",
+          "aliases": [
+            "motor",
+            "geared motor",
+            "drive"
+          ],
+          "layout": [
+            10,
+            60,
+            90,
+            90
+          ]
+        },
+        "gearbox": {
+          "name": "Gearbox MX-GB-75",
+          "aliases": [
+            "gearbox",
+            "gear box",
+            "reducer"
+          ],
+          "layout": [
+            110,
+            60,
+            80,
+            90
+          ]
+        },
+        "pulley_bearings": {
+          "name": "Head pulley & bearings",
+          "aliases": [
+            "pulley",
+            "head pulley",
+            "plummer block",
+            "ucp 215",
+            "lagging"
+          ],
+          "layout": [
+            200,
+            70,
+            80,
+            70
+          ],
+          "bearing": "UCP 215 (6215)"
+        },
+        "belt": {
+          "name": "Belt",
+          "aliases": [
+            "belt",
+            "conveyor belt"
+          ],
+          "layout": [
+            290,
+            90,
+            220,
+            30
+          ]
+        },
+        "idlers": {
+          "name": "Idlers & take-up",
+          "aliases": [
+            "idler",
+            "idlers",
+            "roller",
+            "take-up",
+            "tail pulley"
+          ],
+          "layout": [
+            520,
+            70,
+            70,
+            70
+          ]
+        }
+      },
+      "procedures": {
+        "conv_track_belt": {
+          "name": "Clean pulleys and re-track belt",
+          "sops": [
+            "SOP-SAF-001"
+          ],
+          "parts": [
+            "MX-IDL-1200"
+          ],
+          "doc": [
+            "conveyor_manual.md",
+            "Belt mistracking"
+          ]
+        },
+        "conv_fix_slip": {
+          "name": "Adjust take-up tension / replace lagging",
+          "sops": [
+            "SOP-SAF-001"
+          ],
+          "parts": [
+            "MX-LAG-1200"
+          ],
+          "doc": [
+            "conveyor_manual.md",
+            "Belt slipping"
+          ]
+        },
+        "conv_change_gear_oil": {
+          "name": "Change gearbox oil",
+          "sops": [
+            "SOP-SAF-001"
+          ],
+          "parts": [
+            "VG220-20L"
+          ],
+          "doc": [
+            "conveyor_manual.md",
+            "Gearbox running hot"
+          ]
+        },
+        "conv_replace_pulley_bearing": {
+          "name": "Replace head pulley plummer block bearing",
+          "sops": [
+            "SOP-SAF-001",
+            "SOP-MECH-002"
+          ],
+          "parts": [
+            "UCP-215"
+          ],
+          "doc": [
+            "conveyor_manual.md",
+            "Gearbox running hot"
+          ]
+        }
+      },
+      "failure_modes": {
+        "conv_mistracking": {
+          "name": "Belt mistracking",
+          "component": "belt",
+          "symptoms": {
+            "belt_mistracking": 0.95
+          },
+          "procedure": "conv_track_belt",
+          "severity": "low",
+          "repair_hours": 2,
+          "breakdown_hours": 4,
+          "collateral_factor": 1.5,
+          "keywords": [
+            "running off",
+            "build-up on tail",
+            "tracking"
+          ]
+        },
+        "conv_belt_slip": {
+          "name": "Belt slipping on drive pulley",
+          "component": "pulley_bearings",
+          "symptoms": {
+            "belt_slip": 0.9,
+            "speed_drop": 0.6
+          },
+          "procedure": "conv_fix_slip",
+          "severity": "low",
+          "repair_hours": 3,
+          "breakdown_hours": 6,
+          "collateral_factor": 1.2,
+          "keywords": [
+            "slipping",
+            "lagging"
+          ]
+        },
+        "conv_gear_oil_degraded": {
+          "name": "Degraded / low gearbox oil",
+          "component": "gearbox",
+          "symptoms": {
+            "overheating": 0.75,
+            "noise_grinding": 0.6,
+            "oil_contamination": 0.9
+          },
+          "procedure": "conv_change_gear_oil",
+          "severity": "medium",
+          "repair_hours": 1.5,
+          "breakdown_hours": 24,
+          "collateral_factor": 3.0,
+          "keywords": [
+            "gearbox",
+            "oil not changed",
+            "oil dark"
+          ]
+        },
+        "conv_pulley_bearing_wear": {
+          "name": "Pulley bearing wear",
+          "component": "pulley_bearings",
+          "symptoms": {
+            "high_vibration": 0.85,
+            "high_bearing_temp": 0.6,
+            "noise_grinding": 0.6,
+            "impulsive_noise": 0.6
+          },
+          "procedure": "conv_replace_pulley_bearing",
+          "severity": "medium",
+          "repair_hours": 3,
+          "breakdown_hours": 10,
+          "collateral_factor": 1.5,
+          "keywords": [
+            "pulley bearing",
+            "plummer"
+          ]
+        }
+      }
+    }
+  }
+}

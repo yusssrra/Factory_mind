@@ -1,0 +1,98 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - path: .env
+        required: false   # copy .env.example to .env to configure
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+      NEO4J_URI: bolt://neo4j:7687
+      # with --profile timescale, set DATABASE_URL in .env to:
+      #   postgresql+psycopg://factorymind:factorymind@timescale:5432/factorymind
+    ports: ["8000:8000"]
+    volumes:
+      - storage:/app/storage
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000   # baked into the browser bundle at build time
+    ports: ["3000:3000"]
+    depends_on: [api]
+
+  # PostgreSQL + TimescaleDB:  docker compose --profile timescale up   (then set DATABASE_URL, see above)
+  # Migrations run on API start; the hypertable migration activates only when the timescaledb extension exists.
+  timescale:
+    image: timescale/timescaledb:latest-pg16
+    profiles: ["timescale"]
+    environment:
+      POSTGRES_USER: factorymind
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-factorymind}
+      POSTGRES_DB: factorymind
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  # Knowledge graph in Neo4j:  docker compose --profile graph up   (and set GRAPH_BACKEND=neo4j in .env)
+  # Browse it at http://localhost:7474  (neo4j / factorymind)
+  neo4j:
+    image: neo4j:5-community
+    profiles: ["graph"]
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-factorymind}
+    ports: ["7474:7474", "7687:7687"]
+    volumes:
+      - neo4j:/data
+
+  # Local LLM:  docker compose --profile local-llm up
+  # then: docker compose exec ollama ollama pull llama3.1:8b  (and llava for images); set LLM_PROVIDER=ollama
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["local-llm"]
+    ports: ["11434:11434"]
+    volumes:
+      - ollama:/root/.ollama
+
+  # Edge gateway (MQTT / OPC-UA / Modbus -> API) with protocol simulators:  docker compose --profile gateway up
+  # Requires GATEWAY_API_KEY in .env (the API accepts it in the X-API-Key header).
+  gateway:
+    build: ./gateway
+    profiles: ["gateway"]
+    environment:
+      FACTORYMIND_URL: http://api:8000
+      GATEWAY_API_KEY: ${GATEWAY_API_KEY:?set GATEWAY_API_KEY in .env}
+      MQTT_HOST: sim-mqtt
+      OPCUA_URL: opc.tcp://sim-opcua:4840/factorymind/
+      MODBUS_HOST: sim-modbus
+    volumes:
+      - gateway:/gw/state
+    depends_on: [api, sim-mqtt, sim-opcua, sim-modbus]
+
+  sim-mqtt:
+    build: ./gateway
+    profiles: ["gateway"]
+    command: ["python", "-m", "simulators.run", "mqtt", "--broker", "--bind", "0.0.0.0", "--fault", "PUMP-101", "--fault-minutes", "20"]
+  sim-opcua:
+    build: ./gateway
+    profiles: ["gateway"]
+    command: ["python", "-m", "simulators.run", "opcua", "--bind", "0.0.0.0", "--port", "4840"]
+  sim-modbus:
+    build: ./gateway
+    profiles: ["gateway"]
+    command: ["python", "-m", "simulators.run", "modbus", "--bind", "0.0.0.0", "--port", "5020"]
+
+volumes:
+  storage:
+  pgdata:
+  neo4j:
+  ollama:
+  gateway:

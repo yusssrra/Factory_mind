@@ -1,0 +1,20 @@
+{
+  "width": 1000,
+  "height": 560,
+  "zones": [
+    {"name": "Utility Block", "x": 20, "y": 20, "w": 300, "h": 240},
+    {"name": "Process Hall B", "x": 340, "y": 20, "w": 300, "h": 240},
+    {"name": "Compressor House", "x": 660, "y": 20, "w": 320, "h": 240},
+    {"name": "Mill Bay 1 / Boiler House", "x": 20, "y": 290, "w": 460, "h": 250},
+    {"name": "Machine Shop & Dispatch", "x": 500, "y": 290, "w": 480, "h": 250}
+  ],
+  "assets": {
+    "PUMP-101": {"x": 170, "y": 140},
+    "PUMP-102": {"x": 490, "y": 140},
+    "COMP-301": {"x": 820, "y": 140},
+    "MOTOR-201": {"x": 140, "y": 420},
+    "MOTOR-202": {"x": 360, "y": 420},
+    "CNC-401": {"x": 640, "y": 420},
+    "CONV-501": {"x": 860, "y": 420}
+  }
+}

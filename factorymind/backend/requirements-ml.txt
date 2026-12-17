@@ -1,0 +1,6 @@
+# Optional extras (CPU is fine)
+-r requirements.txt
+# neural embeddings + cross-encoder re-ranking: EMBEDDING_PROVIDER=sentence-transformers, USE_RERANKER=true
+sentence-transformers>=3.0
+# local speech-to-text for voice notes (Indian languages supported by Whisper), no API key needed
+faster-whisper>=1.0

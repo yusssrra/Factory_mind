@@ -1,0 +1,14 @@
+{
+  "_comment": "Demo users created on first start. CHANGE THESE PASSWORDS (Admin > Users or POST /api/auth/change-password).",
+  "users": [
+    {"username": "admin", "full_name": "Plant Admin", "role": "admin", "password": "admin@123", "email": "admin@example.com", "phone": "+919800000001", "skills": "", "shift": "General"},
+    {"username": "manager", "full_name": "Anita Iyer (Maintenance Manager)", "role": "manager", "password": "manager@123", "email": "manager@example.com", "phone": "+919800000002", "skills": "", "shift": "General"},
+    {"username": "planner", "full_name": "Suresh Pillai (Planner / Shift In-charge)", "role": "planner", "password": "planner@123", "email": "planner@example.com", "phone": "+919800000003", "skills": "mechanical,electrical", "shift": "General"},
+    {"username": "ravi", "full_name": "R. Menon", "role": "technician", "password": "tech@123", "email": "", "phone": "+919800000011", "skills": "mechanical", "shift": "A", "language": "ml"},
+    {"username": "sana", "full_name": "S. Khan", "role": "technician", "password": "tech@123", "email": "", "phone": "+919800000012", "skills": "mechanical,instrumentation", "shift": "B", "language": "hi"},
+    {"username": "prakash", "full_name": "P. Nair", "role": "technician", "password": "tech@123", "email": "", "phone": "+919800000013", "skills": "electrical", "shift": "A", "language": "ml"},
+    {"username": "jose", "full_name": "J. Thomas", "role": "technician", "password": "tech@123", "email": "", "phone": "+919800000014", "skills": "electrical,mechanical", "shift": "C", "language": "en"},
+    {"username": "kiran", "full_name": "K. Das", "role": "technician", "password": "tech@123", "email": "", "phone": "+919800000015", "skills": "mechanical", "shift": "General", "language": "bn"},
+    {"username": "meera", "full_name": "M. Iqbal", "role": "technician", "password": "tech@123", "email": "", "phone": "+919800000016", "skills": "instrumentation,electrical", "shift": "B", "language": "ta"}
+  ]
+}

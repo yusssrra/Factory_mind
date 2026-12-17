@@ -1,0 +1,52 @@
+{
+  "_comment": "Cost assumptions per asset (INR). downtime_cost_per_hour = lost contribution margin + idle labour when this asset stops. Planned PM downtime is cheaper when it can be done in a scheduled shutdown (planned_downtime_factor).",
+  "defaults": {
+    "labour_rate_per_hour": 650,
+    "technicians_per_job": 2,
+    "planned_downtime_factor": 0.35,
+    "routine_pm_hours": 2,
+    "routine_pm_parts_inr": 2000
+  },
+  "assets": {
+    "PUMP-101": {
+      "downtime_cost_per_hour": 45000
+    },
+    "PUMP-102": {
+      "downtime_cost_per_hour": 12000
+    },
+    "MOTOR-201": {
+      "downtime_cost_per_hour": 120000
+    },
+    "MOTOR-202": {
+      "downtime_cost_per_hour": 30000
+    },
+    "COMP-301": {
+      "downtime_cost_per_hour": 60000
+    },
+    "CNC-401": {
+      "downtime_cost_per_hour": 18000
+    },
+    "CONV-501": {
+      "downtime_cost_per_hour": 8000
+    }
+  },
+  "shutdown_windows": {
+    "_comment": "Planned production stops when maintenance costs only labour + parts (no lost production). weekday 0=Mon..6=Sun, local plant time.",
+    "weekly": [
+      {
+        "weekday": 6,
+        "start": "06:00",
+        "hours": 8,
+        "label": "Sunday planned stop"
+      }
+    ],
+    "monthly": [
+      {
+        "day": 1,
+        "start": "22:00",
+        "hours": 10,
+        "label": "Month-start long shutdown"
+      }
+    ]
+  }
+}

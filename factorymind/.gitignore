@@ -1,0 +1,24 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+backend/storage/
+data/uploads/
+frontend/node_modules/
+frontend/.next/
+frontend/next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+# public benchmark downloads (re-created by scripts/validate_public_datasets.py); results.json is kept
+data/public/cwru/
+data/public/cmapss/
+data/public/*.mat
+data/public/*.txt
+backend/migrations/__pycache__/
+frontend/e2e/artifacts/
+gateway/gateway_buffer.sqlite*
+gateway/gateway_status.json
+gateway/gateway.yaml
+storage/
+.ruff_cache/

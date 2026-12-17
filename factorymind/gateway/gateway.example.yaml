@@ -1,0 +1,42 @@
+# FactoryMind edge gateway - example config wired to the simulators (python -m simulators.run ...).
+# Replace hosts/points with your PLC, OPC-UA server and MQTT broker. ${VAR} / ${VAR:-default} read the environment.
+api:
+  url: ${FACTORYMIND_URL:-http://localhost:8000}
+  api_key: ${GATEWAY_API_KEY}          # must equal GATEWAY_API_KEY on the API server
+  batch_size: 200
+  flush_seconds: 5
+buffer_path: ${GATEWAY_BUFFER:-gateway_buffer.sqlite}
+buffer_max_rows: 500000
+sample_seconds: 2
+stale_seconds: 60
+
+sources:
+  - type: mqtt
+    host: ${MQTT_HOST:-localhost}
+    port: 1883
+    topics: ["plant/+/telemetry"]
+    asset_from_topic: 1
+    # pumps, compressor, CNC and conveyor publish JSON telemetry
+
+  - type: opcua
+    url: ${OPCUA_URL:-opc.tcp://localhost:4840/factorymind/}
+    interval: 2
+    points:
+      - {asset_id: PUMP-101, signal: vibration_mm_s, node: "ns=2;s=PUMP-101.vibration_mm_s"}
+      - {asset_id: PUMP-101, signal: temperature_c, node: "ns=2;s=PUMP-101.temperature_c"}
+
+  - type: modbus
+    host: ${MODBUS_HOST:-localhost}
+    port: 5020
+    interval: 2
+    points:
+      - {asset_id: MOTOR-201, signal: vibration_mm_s, address: 20, type: float32}
+      - {asset_id: MOTOR-201, signal: temperature_c, address: 22, type: float32}
+      - {asset_id: MOTOR-201, signal: current_a, address: 24, type: float32}
+      - {asset_id: MOTOR-201, signal: pressure_bar, address: 26, type: float32}
+      - {asset_id: MOTOR-201, signal: rpm, address: 28, type: float32}
+      - {asset_id: MOTOR-202, signal: vibration_mm_s, address: 30, type: float32}
+      - {asset_id: MOTOR-202, signal: temperature_c, address: 32, type: float32}
+      - {asset_id: MOTOR-202, signal: current_a, address: 34, type: float32}
+      - {asset_id: MOTOR-202, signal: pressure_bar, address: 36, type: float32}
+      - {asset_id: MOTOR-202, signal: rpm, address: 38, type: float32}

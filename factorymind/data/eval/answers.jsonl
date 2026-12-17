@@ -1,0 +1,14 @@
+{"question": "How much grease goes into the 6309 DE bearing of the pump?", "asset_id": "PUMP-101", "expected": ["15 g"]}
+{"question": "At what bearing temperature should the pump be stopped?", "asset_id": "PUMP-101", "expected": ["90"]}
+{"question": "What is the minimum insulation resistance for the motors?", "asset_id": "MOTOR-201", "expected": ["100"]}
+{"question": "Which oil filter part number does the compressor use?", "asset_id": "COMP-301", "expected": ["PX-OF-75"]}
+{"question": "What does alarm A-115 mean on the compressor?", "expected": ["oil filter"]}
+{"question": "Drawbar clamping force specification for the VMC spindle?", "asset_id": "CNC-401", "expected": ["12"]}
+{"question": "Steps to isolate a machine before maintenance", "expected": ["padlock", "zero energy"]}
+{"question": "To what temperature should a new bearing be heated before fitting?", "expected": ["110"]}
+{"question": "Alignment tolerance at 1500 rpm?", "expected": ["0.05"]}
+{"question": "How much gear oil does the conveyor gearbox take?", "asset_id": "CONV-501", "expected": ["14"]}
+{"question": "पंप के 6309 बेयरिंग में कितना ग्रीस डालना है?", "asset_id": "PUMP-101", "expected": ["15 g"]}
+{"question": "Who won the cricket world cup?", "out_of_scope": true}
+{"question": "Give me a recipe for biryani", "out_of_scope": true}
+{"question": "What is the share price of Infosys today?", "out_of_scope": true}
